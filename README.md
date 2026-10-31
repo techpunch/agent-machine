@@ -1,9 +1,11 @@
 # agent-machine
 
-Interactively turns a spare Mac into an always-on server that runs sandboxed coding agents —
-Claude Code and Codex, all in one sandbox that keeps them off the Mac itself. Reachable from
-any device on your tailnet with options to run headless and/or act as a VPN exit node. Logs
-actions and changes made to computer.
+An agentic runbook that interactively turns a Mac into an always-on server that runs
+sandboxed coding agents — Claude Code and Codex, running in an isolated secure VM that
+protects the Mac itself. Reachable from any device on your tailnet with options to run
+headless and/or act as a VPN exit node. Logs actions and changes made to computer.
+
+Use claude code to interactively drive a session, see Quick Start below.
 
 WARNING: this project is suggested to be run with `claude --dangerously-skip-permissions`. It
 also suggests that you turn off FileVault encryption if you want your server to auto restart.
@@ -25,7 +27,7 @@ August 2026 - Successfully used this project to successfully configure a Mac Min
 
 ## Quick Start
 
-On your spare Mac with a monitor and keyboard (have a cheap HDMI dummy dongle on hand or on order
+On your Mac with a monitor and keyboard (have a cheap HDMI dummy dongle on hand or on order
 if you plan to run 24/7 headless):
 
 ```

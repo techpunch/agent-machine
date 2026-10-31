@@ -92,7 +92,7 @@ A single Mac that does two unrelated jobs at once, without letting the second en
 
 1. Run things you want reachable from elsewhere — a local server, a GUI app you screen-share into —
    plus Tailscale, so you can log in from anywhere and route traffic through it from a cafe.
-2. Lend its spare compute to coding agents running with permissions skipped, where a prompt injection
+2. Lend its compute to coding agents running with permissions skipped, where a prompt injection
    or a bad dependency could turn an agent into an attacker.
 
 The shape that satisfies both: a trusted host user owns the native apps and Tailscale, and agents run

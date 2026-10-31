@@ -13,3 +13,15 @@ script to maintain. So the herdr trial in
 first way to get this. If herdr does not pass it and the grid stays tmux, the approach above is the
 fallback: session hooks inside the sandbox writing each session's id, name and directory, and a
 script `agents` runs to resume them.
+
+## Package it as a Claude Code plugin or skill
+
+Today you clone the repo and run `/setup` inside it. A plugin would bundle the same pieces — the
+`/setup`, `/cookbook`, `/cook` and `/update` commands, the guidance in `CLAUDE.md`, and `bin/cookbook`
+with the recipes — so it installs into Claude Code instead of being cloned.
+
+The hard part is the self-correcting loop. When a run fails, the agent fixes the cookbook and commits
+the fix, so the next server gets it. An installed plugin is not a git checkout, so that fix has nowhere
+to go. Settle that first: for example, the plugin clones the repo on first run and drives that clone,
+or fixes become pull requests. Check Claude Code's current plugin and skill docs for the packaging
+format rather than writing it from memory.

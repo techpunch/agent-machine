@@ -21,7 +21,7 @@ Apple's enterprise notes for macOS Tahoe 26 say software update management via M
 restrictions, and the `com.apple.SoftwareUpdate` payload is deprecated, and that it will be removed
 entirely in the 2026 OS release. Management moves to declarative device management, which requires
 an MDM server — something this project deliberately does not assume, since the whole premise is a
-spare Mac somebody owns.
+Mac somebody owns.
 
 That deprecation is about the MDM payload, not necessarily the local preference domain, and the
 local domain is demonstrably still live on 26.3: `/Library/Preferences/com.apple.SoftwareUpdate`
