@@ -119,6 +119,13 @@ The `tests` block is what makes this durable. Tailscale runs it on every save an
 policy if the assertion fails, so a future edit that accidentally grants the server reach is
 refused rather than accepted quietly. Fill in the `hosts` entry or the test cannot run.
 
+The first rule is also the complete list of ports your devices can reach on a server. Anything
+else you start listening there is dropped by the server itself, with nothing logged on either
+side. `tailscale serve` is the usual surprise: it publishes on 443, so `tailscale serve status`
+shows it running while every other device times out. To serve something, add its port to that
+rule, e.g. `"dst": ["tag:host:22,443,5900"]`. `tailscale debug netmap` on the server lists the
+ports it currently accepts, under `PacketFilterRules`.
+
 `tag:host` names a role — a machine this cookbook manages — and not a particular machine. Every
 server gets the same one. That is what lets a single reusable key provision the next server with
 no policy edit, and one ACL rule cover all of them. Naming a tag after a machine costs you both
