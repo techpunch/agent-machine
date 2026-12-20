@@ -16,9 +16,12 @@ plan with no root recipe you can still run yourself.
 
 What you own is everything the script cannot decide:
 
-- Secrets. A recipe that needs `TS_AUTHKEY` or `ADMIN_PASSWORD` gates rather than guessing. Ask the
-  user, then pass it inline for that one run — `TS_AUTHKEY='...' ./bin/cookbook apply $1`. Never
-  write it to `server.env`, and never echo it back.
+- Secrets. A recipe that needs `TS_AUTHKEY` or the login password gates with a command the user
+  runs themselves, which prompts for the value. Show that gate and re-run when they say it is done.
+  Do not ask for the value in chat, so it stays out of the transcript. Passing it inline
+  (`TS_AUTHKEY=... ./bin/cookbook apply $1`) is the escape hatch for unattended runs: use it only
+  if they choose it, and say it is visible in `ps`. Never write a secret to `server.env`, and
+  never echo one back.
 - Gates (exit 3). Not a failure: a human step the machine cannot take. Show the gate text verbatim,
   since it names the exact toggle, dialog, or physical action. If it is a GUI step and you can reach
   the screen over Screen Sharing, offer to do it. Then re-run the same command.

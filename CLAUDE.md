@@ -195,8 +195,9 @@ Never write a secret to `server.env` — every agent on the server can read it. 
 in this repo either; shared credentials live in the team password manager, referenced from
 `docs/shared-setup.md`.
 
-Three tiers for getting a secret into a recipe, in the order `secret_get` (in `lib/common.sh`) tries
-them. A new recipe that needs a secret should use it rather than reading an env var directly:
+Three tiers for getting a secret into a recipe, best first. `secret_get` (in `lib/common.sh`) reads
+the environment, then the Keychain, and returns 1 when neither has it, so the recipe can gate. A new
+recipe that needs a secret should use it rather than reading an env var directly:
 
 1. The Keychain, for anything reusable. Stored once with a prompting `security add-generic-password`,
    fetched silently after. Use `secret_store_hint` in gate text so every recipe says the same thing.
@@ -204,8 +205,8 @@ them. A new recipe that needs a secret should use it rather than reading an env 
    from Claude Code's shell — the missing `/dev/tty` blocks sudo specifically, not prompting in
    general. The user still runs it themselves, so the secret stays out of the transcript.
 2. An interactive prompt the human runs, for a secret that unlocks the machine itself. `make-auto-login`
-   is the example: it gates with a `sysadminctl ... -password -` command rather than accepting the
-   password at all.
+   is the example: it gates with a `sysadminctl ... -password -` command rather than taking the
+   password through the recipe. Only the tier 3 escape hatch passes it in.
 3. An environment variable, as a documented escape hatch for unattended runs. Say out loud that it is
    visible in `ps`; do not accept it silently.
 

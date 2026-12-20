@@ -6,7 +6,8 @@ purpose.
 
 # Part 1 — Provisioning secrets on the host
 
-Three tiers, in the order `secret_get` tries them.
+Three tiers, best first. `secret_get` itself reads the environment before the Keychain, so a value
+passed by the tier 3 escape hatch wins when both exist.
 
 ## 1. The Keychain, for anything reusable
 
@@ -26,7 +27,8 @@ is fenced with a five-second alarm and a timeout is treated as "not found".
 
 ## 2. An interactive prompt, for the login password
 
-`make-auto-login` does not accept your account password at all. It gates and tells you to run:
+`make-auto-login` does not take your account password through the recipe, unless you pass it by the
+tier 3 escape hatch. Otherwise it gates and tells you to run:
 
 ```
 sudo sysadminctl -autologin set -userName <admin> -password -

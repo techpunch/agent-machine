@@ -93,9 +93,13 @@ on it" — and let `bin/cookbook` map those to recipes. Never ask them to pick a
      rolls back.
    - Exit 2, blocked. A recipe with no scripts because a design decision is open. Name the
      decision from its `blocked_by` rather than routing around it.
-   - Secrets. When a recipe needs `TS_AUTHKEY`, ask for it and pass it inline for that one
-     run: `TS_AUTHKEY='...' ./bin/cookbook apply <goals>`. Never write it to `server.env`,
-     never echo it back.
+   - Secrets. A recipe that needs one gates with a command the user runs themselves, which
+     prompts for the value: the Keychain store command for `TS_AUTHKEY`, `sysadminctl` for
+     the login password. Show that gate like any other and re-run when they say it is done.
+     Do not ask for the value in chat, so it stays out of the transcript. Passing it inline
+     (`TS_AUTHKEY=... ./bin/cookbook apply <goals>`) is the escape hatch for unattended
+     runs: use it only if they choose it, and say it is visible in `ps`. Never write a
+     secret to `server.env`, and never echo one back.
 
 7. Finish with what they can now do, in commands rather than concepts. The two that matter
    day to day: `ssh <slug> -t agents` to attach to the terminal grid inside the agent
