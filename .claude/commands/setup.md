@@ -27,6 +27,10 @@ on it" — and let `bin/cookbook` map those to recipes. Never ask them to pick a
    "both" or "all of them" option is noise that has to be read before it can be dismissed.
    If several goals are the usual answer, say so in a sentence outside the menu.
 
+   If the goal file states a cost, the description says it. Example: screen-sharing-one-password
+   leaves the desktop unlocked between connections. The menu is where they decide, and a cost
+   they first read after the run is a cost they did not choose.
+
    Name the tool a goal installs in its description — tmux, `sbx` — rather than only the
    outcome. Outcomes are how the menu is phrased, but somebody choosing is also deciding
    what lands on their machine, and "a persistent terminal grid" does not tell them it is
