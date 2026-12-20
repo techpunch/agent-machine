@@ -107,6 +107,14 @@ all_goals() {
 }
 goal_exists() { [ -f "$GOALS_DIR/$1.md" ]; }
 
+# Width of a name column: the longest name it will hold. A fixed width let one long recipe or
+# goal name push its row out of line with every other.
+name_width() {
+  local n w=6
+  for n in "$@"; do [ ${#n} -gt $w ] && w=${#n}; done
+  printf '%s' "$w"
+}
+
 # Read one frontmatter key from any of the three file kinds — they share a format so this
 # is written once. The frontmatter is the block between the first two --- lines.
 meta_file() {
@@ -280,24 +288,26 @@ state_word() {
 # ---- commands ---------------------------------------------------------------
 
 cmd_list() {
-  printf '%-24s %-8s %s\n' RECIPE STATUS SUMMARY
-  local r
+  local r w
+  w=$(name_width $(all_recipes))
+  printf '%-*s %-8s %s\n' "$w" RECIPE STATUS SUMMARY
   for r in $(all_recipes); do
-    printf '%-24s %-8s %s\n' "$r" "$(is_blocked "$r" && echo blocked || echo ready)" "$(meta "$r" summary)"
+    printf '%-*s %-8s %s\n' "$w" "$r" "$(is_blocked "$r" && echo blocked || echo ready)" "$(meta "$r" summary)"
   done
 }
 
 cmd_status() {
-  local targets="$*" r rc any_unknown=false
+  local targets="$*" r rc w any_unknown=false
   [ -n "$targets" ] || targets="$(all_recipes)"
+  w=$(name_width $targets)
   for r in $targets; do
     exists "$r" || { printf 'error: no recipe named %s\n' "$r" >&2; exit 1; }
     if is_blocked "$r"; then
-      printf '\n%-24s blocked  (%s)\n' "$r" "$(meta "$r" blocked_by)"
+      printf '\n%-*s blocked  (%s)\n' "$w" "$r" "$(meta "$r" blocked_by)"
       continue
     fi
     local out; out=$(run_script "$r" verify.sh 2>&1); rc=$?
-    printf '\n%-24s %s\n' "$r" "$(state_word $rc)"
+    printf '\n%-*s %s\n' "$w" "$r" "$(state_word $rc)"
     if [ $rc -eq 5 ]; then
       printf '  this verify needs root and this shell has no terminal to sudo from\n'
       any_unknown=true
@@ -319,23 +329,25 @@ cmd_status() {
 }
 
 cmd_plan() {
-  local r order targets
+  local r w order targets
   # resolve() exits inside a command substitution, where its status would be lost, so the
   # caller has to check the substitution itself.
   # Two substitutions, not one nested pair: expand_targets exits inside its own subshell,
   # so a nested $( ) would swallow the failure and leave an empty plan looking like success.
   targets=$(expand_targets "$@") || exit 1
   order=$(plan_for $targets) || exit 1
+  w=$(name_width $order)
   for r in $order; do
-    printf '%-24s %s%s\n' "$r" "$(needs_root "$r" && echo '[sudo] ')" "$(meta "$r" summary)"
+    printf '%-*s %s%s\n' "$w" "$r" "$(needs_root "$r" && echo '[sudo] ')" "$(meta "$r" summary)"
   done
 }
 
 # The selectable outcomes, in words a human would use, each marked with whether it is
 # already true. This is what /setup offers; recipe names never reach the user.
 cmd_goals() {
-  local g r order state any_unknown=false
-  printf '%-20s %-9s %s\n' GOAL STATE SUMMARY
+  local g r w order state any_unknown=false
+  w=$(name_width $(all_goals))
+  printf '%-*s %-9s %s\n' "$w" GOAL STATE SUMMARY
   for g in $(all_goals); do
     state=done
     order=$(plan_for $(goal_recipes "$g")) || exit 1
@@ -350,7 +362,7 @@ cmd_goals() {
         *) state=available; break ;;
       esac
     done
-    printf '%-20s %-9s %s\n' "$g" "$state" "$(goal_meta "$g" summary)"
+    printf '%-*s %-9s %s\n' "$w" "$g" "$state" "$(goal_meta "$g" summary)"
   done
   $any_unknown && printf '\nunknown: some checks need root and could not run here. Re-run from a\nterminal, or after `sudo -v`, for a real answer.\n' >&2
   return 0
