@@ -57,6 +57,7 @@ stale in three places at once.
 Say what you could not verify. A timed-out check is not a clean one, and `stale` prints when
 it gave up rather than pretending.
 
-Nothing here is destructive except the reboots, and both are announced. But this runs against
-a machine somebody depends on, so the rule is the same as everywhere else in this repo:
-diagnose, act deliberately, and report what actually happened rather than what you intended.
+Two things here are destructive: a macOS update reboots the machine, and `sbx rm` deletes every
+checkout in that sandbox. Both are announced and confirmed first. But this runs against a machine
+somebody depends on, so the rule is the same as everywhere else in this repo: diagnose, act
+deliberately, and report what actually happened rather than what you intended.
