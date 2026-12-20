@@ -37,7 +37,10 @@ open vnc://<slug>
 ```
 
 Finder > Go > Connect to Server (Cmd-K) takes the same `vnc://` address. Log in as `ADMIN_USER`
-with that account's password — not an Apple Account. You should get the server's desktop.
+with that account's password — not an Apple Account. You should get the server's desktop. If you
+get the lock screen and a second password prompt, that is Screen Sharing locking the session on
+disconnect; [`make-screen-sharing-one-password`](../make-screen-sharing-one-password/recipe.md)
+stops it.
 
 Before `make-headless`, that desktop is whatever the monitor shows. After it, the resolution
 comes from the display dongle, which is the reason the dongle is not optional.

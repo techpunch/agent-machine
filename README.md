@@ -83,6 +83,7 @@ finished step is a no-op.
 | Run with no monitor or keyboard | Proves reboot survival first, then you unplug |
 | Route your traffic through it | Use it as a Tailscale exit node on untrusted wifi |
 | Log in with keys, not passwords | SSH stops taking the admin password; Screen Sharing still does |
+| Screen Sharing asks for one password | It stops locking the desktop on disconnect; the desktop stays unlocked between connections |
 | Run coding agents on it | WIP - Claude Code and Codex in one sandbox, pushing branches to GitHub |
 | Drive many projects at once | WIP - A persistent terminal grid inside the sandbox, from anywhere |
 | Stop running what nobody uses | Spotlight, screen saver and desktop widgets off, so agents get the CPU |

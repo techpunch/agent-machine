@@ -1,7 +1,7 @@
 ---
 name: run-agents
 summary: Run coding agents on it
-order: 7
+order: 8
 recipes: [have-agent-sandbox, have-shared-sandbox, join-github]
 ---
 

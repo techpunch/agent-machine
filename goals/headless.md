@@ -1,7 +1,7 @@
 ---
 name: headless
 summary: Run with no monitor, keyboard or mouse
-order: 6
+order: 7
 recipes: [make-headless]
 ---
 

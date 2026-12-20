@@ -1,7 +1,7 @@
 ---
 name: drive-many-projects
 summary: Drive many projects at once
-order: 8
+order: 9
 recipes: [have-coordination]
 ---
 
