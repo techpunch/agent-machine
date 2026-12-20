@@ -50,7 +50,7 @@ unlock it one last time on the next connect. After that, each connect asks once.
 
 Confirmed on an M4 Mac mini running 27.2.1. An agent that started before the change ran
 `ScreenState_Restore` at the next disconnect and sent no lock. The reconnect landed on the
-desktop after one password.
+desktop after one password. The setting was still in place after the update to 27.3.
 
 Source for the key: [RemoteManagement "hidden" options](https://gist.github.com/jabenninghoff/a0341af66b3e156ab07fd2c5fdba614c).
 

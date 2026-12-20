@@ -28,6 +28,14 @@ pf, the packet filter built into macOS, can.
   line there after boot is expected; one at any other time means something removed the rules or
   switched pf off.
 
+For about the first minute after boot, the rule is not in force. Screen Sharing is started on
+demand by launchd, which opens its port early in boot. LaunchDaemons from `/Library`, like this
+one, start later. On an M4 Mac mini rebooting into an update from 27.2.1 to 27.3, the Wi-Fi had
+its LAN address 13 seconds after boot, and the watchdog first ran 67 seconds after boot. So
+Screen Sharing was open to the local network for about 54 seconds. The watchdog log showed one
+line each for loading the rules and switching pf on, both at that first run. After that boot, the
+rule, the LaunchDaemon and `/etc/pf.conf` were all unchanged by the update, and verify passed.
+
 The installed copies are root-owned. The repo can be written by the admin user and by anything
 that runs as them, so a root job that ran the repo's own files would give them root.
 
