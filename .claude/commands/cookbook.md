@@ -20,6 +20,4 @@ The script does the work. Your job is the reading:
   only a human can move it out of (an unapproved route, a policy conflict). Do not conflate them.
 - Close with the single recipe you would run next, and the exact command.
 
-It may prompt once for sudo — several verifies read settings only root can read.
-
 Do not apply anything.

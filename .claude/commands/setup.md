@@ -10,8 +10,10 @@ on it" — and let `bin/cookbook` map those to recipes. Never ask them to pick a
 
 ## The flow
 
-1. Run `./bin/cookbook goals`. It runs every verify, so it takes a moment and may ask for
-   sudo once — say so before it stalls.
+1. Run `./bin/cookbook goals`. It runs every verify, so it takes a moment. A goal whose
+   verify needs root shows as `unknown`, because Claude Code's shell has no terminal for
+   sudo. That is not a failure: say so, and read `./bin/cookbook record` to see whether it
+   was applied.
 
 2. Open with where the server already is, in one or two sentences. If everything is `done`,
    skip to step 7 instead of offering work that is finished.
