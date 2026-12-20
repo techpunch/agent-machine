@@ -1,7 +1,7 @@
 ---
 name: make-screen-sharing-one-password
 summary: Stop Screen Sharing from locking the session when you disconnect, so a connect asks for one password, not two.
-requires: [make-remote-accessible]
+requires: [make-remote-accessible, make-screen-sharing-tailnet-only]
 root: yes
 verify_root: no
 gates: none
@@ -62,9 +62,9 @@ Between connections, the desktop stays unlocked. Two kinds of access get more fr
   `make-auto-login` already gives them that after every reboot, so this adds little.
 - A Screen Sharing login bypass that uses the screen. If a future bug lets someone skip the
   password and then use the screen, a locked session shows them the lock screen. With this recipe,
-  they get the desktop. They need to reach port 5900 first: from a device on your tailnet, or from
-  any device on the server's local network, because Screen Sharing listens there too (see
-  [`../make-remote-accessible/recipe.md`](../make-remote-accessible/recipe.md)).
+  they get the desktop. They need to reach port 5900 first, and this recipe requires
+  [`make-screen-sharing-tailnet-only`](../make-screen-sharing-tailnet-only/recipe.md), so only a
+  device on your tailnet can. Without it, any device on the server's local network could too.
 
 The lock screen would not have stopped the bypass that was used in 2026. CVE-2026-65400 (fixed
 6 August 2026) let an attacker skip the password. The attacker then read and wrote files as root

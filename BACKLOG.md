@@ -73,9 +73,9 @@ not everything that exists.
 4. Running code that should not be there: unsigned or ad-hoc-signed processes, binaries run from
    `/tmp`, `/var/tmp`, `/Users/Shared` or hidden paths, and long-running processes using a lot of CPU.
 5. Exposure: the macOS build is at or past the fix for every known actively exploited bug, and the
-   listening ports are only the expected ones. SSH and Screen Sharing answer only on the tailnet. Today
-   port 5900 listens on every interface and relies on the router's NAT. Check from outside the tailnet
-   too.
+   listening ports are only the expected ones. Screen Sharing answers only on the tailnet
+   (`make-screen-sharing-tailnet-only`); check that its pf rule is still loaded. SSH also answers on
+   the local network, on purpose. Check from outside the tailnet too.
 6. Access record: logins and Screen Sharing sessions from the Unified Log, and `sudo` use. A login
    no one can account for is a finding even if nothing else changed.
 7. Network: outbound connections to hosts that are not in the expected set.

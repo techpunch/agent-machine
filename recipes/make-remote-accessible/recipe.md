@@ -24,7 +24,13 @@ Access. If Claude is driving this over an existing SSH session, that means Full 
 the failure and apply stops at a gate naming the exact toggle.
 
 Screen Sharing over the public internet is not the plan — `join-tailnet` is what makes these
-listeners reachable, and only from the tailnet.
+listeners reachable from anywhere. It does not make them tailnet-only. SSH (22), Screen Sharing
+(5900) and Remote Management (3283) listen on every interface, and the application firewall allows
+them, so any device on the server's local network can reach them too. Only the router keeps them
+off the internet, as long as it forwards none of these ports.
+[`make-screen-sharing-tailnet-only`](../make-screen-sharing-tailnet-only/recipe.md) limits Screen
+Sharing and Remote Management to the tailnet. SSH stays open on the local network on purpose, as
+the way back in if Tailscale breaks.
 
 ## Proving it
 

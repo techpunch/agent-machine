@@ -11,4 +11,5 @@ you get the desktop after the first password.
 
 The cost: between connections, the desktop is left unlocked. If a future bug lets someone skip the
 Screen Sharing password and then use the screen, they get the desktop, not a lock screen. They
-would need to reach Screen Sharing first: from your tailnet, or from the server's local network.
+would need to reach Screen Sharing first, and this goal makes sure only devices on your tailnet
+can.
