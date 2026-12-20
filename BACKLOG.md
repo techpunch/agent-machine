@@ -108,8 +108,12 @@ recovery runbook belongs in the same item.
   osquery (scheduled queries with a diff of results), Objective-See's KnockKnock and BlockBlock
   (persistence; check for a headless mode), and Santa (allowlisting). Pick by whether it runs headless
   and how it alerts.
-- What the Unified Log records for an SSH login, a Screen Sharing login and a `sudo`, so a report can
-  list them.
+- What the Unified Log records for an SSH login and a `sudo`, so a report can list them. A Screen
+  Sharing login is known: `screensharingd` logs `Authentication: SUCCEEDED :: User Name: <user> ::
+  Viewer Address: <ip> :: Type: RSA-SRP`. Huntress reports that a CVE-2026-65400 session shows as
+  type `SRP`, not `RSA-SRP`, with user `root` or none, in the Endpoint Security attach event
+  ([Huntress](https://www.huntress.com/blog/macos-screen-sharing-rce-patched)). Whether the exploit
+  also writes the `screensharingd` line above is not known.
 - Whether `xprotect` on macOS 27 can scan a path, and what it reports.
 - NCSC-NL's own advisory ([NCSC-2026-0280](https://advisories.ncsc.nl/2026/ncsc-2026-0280.html)),
   which was not read for this entry.
