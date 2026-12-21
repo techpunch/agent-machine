@@ -13,7 +13,7 @@ ok "advertising exit-node routes"
 # only call it manual once the round trip has had time to land.
 approved=false
 for _ in $(seq 1 10); do
-  if "$cli" status --json 2>/dev/null | grep -q '"ExitNodeOption" *: *true'; then
+  if "$cli" status --json 2>/dev/null | grep '"ExitNodeOption" *: *true' >/dev/null; then
     approved=true
     break
   fi

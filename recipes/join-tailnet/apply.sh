@@ -13,13 +13,13 @@ cli=$(ts_cli) || die "tailscale not installed — run have-tailscale first"
 status=$("$cli" status --json 2>/dev/null || true)
 connected=false
 matches=true
-printf '%s' "$status" | grep -q '"BackendState" *: *"Running"' && connected=true
+grep -q '"BackendState" *: *"Running"' <<<"$status" && connected=true
 
 if $connected; then
   dns=$(printf '%s' "$status" | /usr/bin/plutil -extract Self.DNSName raw -o - - 2>/dev/null || true)
   have_name="${dns%%.*}"
   [ "$have_name" = "$SERVER_SLUG" ] || { matches=false; note "joined as '$have_name', wanted '$SERVER_SLUG'"; }
-  printf '%s' "$status" | grep -q '"tag:host"' || { matches=false; note "existing node is not tagged tag:host"; }
+  grep -q '"tag:host"' <<<"$status" || { matches=false; note "existing node is not tagged tag:host"; }
 fi
 
 if $connected && $matches; then

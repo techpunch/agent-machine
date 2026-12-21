@@ -26,7 +26,7 @@ else
   ok "tailnet node name: $name"
 fi
 
-if printf '%s' "$status" | grep -q '"tag:host"'; then
+if grep -q '"tag:host"' <<<"$status"; then
   ok "node is tagged tag:host"
 else
   miss "node is not tagged tag:host — it was probably joined interactively, not with a tagged key"

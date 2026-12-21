@@ -4,8 +4,8 @@
 cli=$(ts_cli) || { miss "tailscale not installed"; verify_result; }
 
 prefs=$("$cli" debug prefs 2>/dev/null || true)
-if printf '%s' "$prefs" | grep -q '"AdvertiseRoutes"'; then
-  if printf '%s' "$prefs" | grep -qE '0\.0\.0\.0/0|::/0'; then
+if grep -q '"AdvertiseRoutes"' <<<"$prefs"; then
+  if grep -qE '0\.0\.0\.0/0|::/0' <<<"$prefs"; then
     ok "advertising exit-node routes"
   else
     miss "not advertising exit-node routes"
@@ -19,7 +19,7 @@ fi
 # Advertised but unapproved is a real, common state, and only an admin-console human
 # can clear it — report blocked rather than failed so it doesn't look like a bug here.
 status=$("$cli" status --json 2>/dev/null || true)
-if printf '%s' "$status" | grep -q '"ExitNodeOption" *: *true'; then
+if grep -q '"ExitNodeOption" *: *true' <<<"$status"; then
   ok "approved as an exit node in the admin console"
 else
   blocked "advertised but not approved — approve the route for this node in the Tailscale admin console (or add an autoApprovers entry for tag:host)"

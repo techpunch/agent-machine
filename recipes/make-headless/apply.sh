@@ -35,7 +35,7 @@ console=$(/usr/bin/stat -f%Su /dev/console 2>/dev/null || true)
 ok "auto-login survived the reboot (console owned by $console)"
 
 cli=$(ts_cli) || die "tailscale is gone after the reboot"
-"$cli" status --json 2>/dev/null | grep -q '"BackendState" *: *"Running"' \
+"$cli" status --json 2>/dev/null | grep '"BackendState" *: *"Running"' >/dev/null \
   || die "Tailscale did not reconnect after the reboot — check that it is a login item (have-tailscale)"
 ok "Tailscale reconnected as $("$cli" ip -4 2>/dev/null | head -1)"
 
