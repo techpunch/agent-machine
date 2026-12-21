@@ -27,6 +27,13 @@ on it" — and let `bin/cookbook` map those to recipes. Never ask them to pick a
    "both" or "all of them" option is noise that has to be read before it can be dismissed.
    If several goals are the usual answer, say so in a sentence outside the menu.
 
+   AskUserQuestion takes at most four options per question and four questions per call, and
+   every question needs at least two options. A fresh box has more goals than one question
+   holds. Split them, in `goals` order, into consecutive questions of at most four, all in
+   one call. If the last question would have one goal, move one goal from the question before
+   it into that question, so the split for nine goals is 4, 3, 2. Use a header that says which
+   part it is, like `Goals 1-4`. If only one goal is available, ask yes or no for that one goal.
+
    If the goal file states a cost, the description says it. Example: screen-sharing-one-password
    leaves the desktop unlocked between connections. The menu is where they decide, and a cost
    they first read after the run is a cost they did not choose.
