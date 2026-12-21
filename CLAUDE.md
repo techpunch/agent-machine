@@ -103,6 +103,27 @@ the Tailscale admin console. A setup moves between machines all the time, and a 
 wrong one either fails or quietly changes the wrong thing. Put the machine first in the step, not in
 a sentence before a list of steps.
 
+## Before saying what can reach a port on a server
+
+Three layers decide it. Check all three before answering, for the home network and the tailnet
+separately:
+
+- The bind address. `lsof -nP -iTCP:<port> -sTCP:LISTEN` shows whether it listens on all
+  interfaces, the Tailscale address, or localhost.
+- The Mac's own filters. The pf anchor from `make-screen-sharing-tailnet-only` covers ports 5900
+  and 3283 only. The application firewall (`socketfilterfw --listapps`) can block a program.
+- The tailnet policy. Tailnet devices reach only the ports in its first rule, which is 22 and
+  5900 in `docs/shared-setup.md`. Tailscale on the server drops everything else, silently, and
+  the client times out. The live list is under `PacketFilterRules` in `tailscale debug netmap`,
+  run on the server.
+
+A test from the server itself proves none of this. A connection to its own Tailscale address
+never crosses the tailnet policy, so it succeeds where every other device times out. Test from
+another device, or read the three layers.
+
+This was got wrong once. A web server on port 8000 was called reachable over the tailnet, and its
+user was told to open it there, when the policy had always dropped it. Only the SSH tunnel worked.
+
 ## When the user cannot reach a server
 
 If Tailscale is down on either end, the way in is SSH over the server's local network. The steps
