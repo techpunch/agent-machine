@@ -32,6 +32,15 @@ off the internet, as long as it forwards none of these ports.
 Sharing and Remote Management to the tailnet. SSH stays open on the local network on purpose, as
 the way back in if Tailscale breaks.
 
+To use that way back in, be on the same local network and connect by the Bonjour name or the LAN
+address, for example `ssh <admin-user>@<LocalHostName>.local`. The tailnet name does not resolve
+while Tailscale is down. On a Mac client, a terminal app other than Apple's Terminal needs Local
+Network permission (System Settings > Privacy & Security > Local Network). Without it, every
+connection to a local address fails with "No route to host", even `ping`. Apple's Terminal is
+exempt, and so is anything run as root. On one laptop, Ghostty failed this way while Apple's
+Terminal connected. Test this once while Tailscale still works, so you find out before you need
+it.
+
 ## Proving it
 
 SSH proves itself the first time you use it. Screen Sharing does not, because nothing later in
