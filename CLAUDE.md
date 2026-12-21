@@ -96,6 +96,13 @@ exception because a change looks small — that exception is how the boundary st
 The full argument, and the rule about what may live in a sandbox, is in `docs/secrets-and-egress.md`.
 That file is the single source for it; do not restate it elsewhere.
 
+## Say which machine
+
+Every step you hand the user names the machine it runs on: the server, the laptop, the phone, or
+the Tailscale admin console. A setup moves between machines all the time, and a command run on the
+wrong one either fails or quietly changes the wrong thing. Put the machine first in the step, not in
+a sentence before a list of steps.
+
 ## When the user cannot reach a server
 
 If Tailscale is down on either end, the way in is SSH over the server's local network. The steps
