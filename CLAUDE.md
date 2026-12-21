@@ -96,6 +96,15 @@ exception because a change looks small — that exception is how the boundary st
 The full argument, and the rule about what may live in a sandbox, is in `docs/secrets-and-egress.md`.
 That file is the single source for it; do not restate it elsewhere.
 
+## When the user cannot reach a server
+
+If Tailscale is down on either end, the way in is SSH over the server's local network. The steps
+are in `recipes/make-remote-accessible/recipe.md`, under "To use that way back in": be on the same
+network, and use `<name>.local` or the LAN address, not the tailnet name. "No route to host" to a
+local address, even from `ping`, means the Mac client's terminal app lacks Local Network permission.
+Tell the user to try Apple's Terminal first, which is exempt, then grant the permission to their
+usual terminal. Say this before guessing at the server or the network.
+
 ## Layout
 
 - `README.md` — the landing page: what this is, what works, where to go.
